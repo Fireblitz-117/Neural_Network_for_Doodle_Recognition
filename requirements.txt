@@ -1,0 +1,11 @@
+# Neural Network Implementation
+# Based on Sebastian Lague's Neural Network Experiments
+
+# Required
+numpy>=1.19.0
+
+# Optional (for MNIST example)
+scikit-learn>=0.24.0
+
+# Optional (for visualization)
+matplotlib>=3.3.0
