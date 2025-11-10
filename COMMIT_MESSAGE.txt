@@ -1,0 +1,69 @@
+Fix neural network training and reduce to 6 distinct categories
+
+MAJOR BUG FIX:
+- Fixed critical bug in neural_network.py where activation function wasn't saved/loaded
+- Models trained with ReLU were loading as sigmoid, causing complete prediction failure
+- Added 'activation' field to model save/load to preserve activation function
+
+DATASET IMPROVEMENTS:
+- Reduced from 10 categories to 6 most distinct categories
+- Removed: car, airplane, bird, flower (70-82% similar to other categories)
+- Kept: cat, house, fish, tree, bicycle, apple (average 55% similarity)
+- Dataset similarity analysis showed car was 82% similar to bird, causing confusion
+
+TRAINING OPTIMIZATIONS:
+- Optimized network architecture: 784 -> 128 -> 64 -> 6 (smaller for small dataset)
+- Adjusted training parameters: 200 epochs, batch size 8, learning rate 0.01
+- Increased train/test split to 85/15 for better training with small dataset (121 samples)
+- Fixed random seed (123) for reproducible results
+
+RESULTS:
+- Training accuracy: 100%
+- Test accuracy: 84.21%
+- Sample predictions: 18/18 correct (100%)
+- Confidence on training examples: 80-100%
+- Model now saves and loads correctly with proper activation function
+
+FILES MODIFIED:
+- neural_network.py: Fixed save/load to include activation function
+- collect_training_data.py: Updated to use 6 categories only
+- doodle_app.py: Fixed brush size to 0.3 (matches training data)
+- my_training_data.pkl: Reduced to 6 categories (121 samples)
+- doodle_model.pkl: Retrained with ReLU activation properly saved
+- categories.pkl: Updated to 6 categories
+
+NEW FILES ADDED:
+- reduce_to_6_categories.py: Script to reduce dataset to 6 best categories
+- final_train_6_categories.py: Optimized training script for 6 categories
+- train_properly.py: Training with proper parameters for small dataset
+- train_with_augmentation.py: Data augmentation attempt (not used - made things worse)
+- analyze_drawing_similarity.py: Tool to analyze category similarity
+- check_data_quality.py: Tool to analyze training data quality
+- debug_live_drawing.py: Real-time debugging tool
+- test_model_predictions.py: Test predictions on training data
+- quick_test.py: Quick model verification script
+- PROJECT_SUMMARY.md: Complete documentation of the debugging journey
+
+KEY INSIGHTS LEARNED:
+1. Data quality > algorithm quality - categories must be visually distinct
+2. Small datasets (20 samples/category) need very different categories to work
+3. Activation function mismatch between training and inference breaks everything
+4. Distribution shift is real - brush size must match between training and inference
+5. Fewer, distinct categories > more, similar categories
+
+KNOWN ISSUES:
+- House category may need review (mentioned by user but not yet investigated)
+- Model still has limited generalization due to small dataset size
+- Performance depends heavily on drawing style matching training data
+
+TECHNICAL DETAILS:
+- Fixed brush size: 0.3 (consistent across training and inference)
+- Architecture: 784 -> 128 -> 64 -> 6
+- Activation: ReLU (hidden layers), Softmax (output)
+- Loss: Cross-entropy
+- Optimizer: SGD with learning rate 0.01
+- Training: 200 epochs, batch size 8
+- Dataset: 121 samples (6 categories × 20-21 samples each)
+
+This represents a complete debugging journey from broken model to working system,
+fixing both code bugs and data quality issues.

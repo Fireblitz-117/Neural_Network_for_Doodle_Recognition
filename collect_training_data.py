@@ -27,9 +27,8 @@ LIGHT_GRAY = (240, 240, 240)
 BLUE = (66, 135, 245)
 GREEN = (46, 204, 113)
 
-# Your categories
-CATEGORIES = ['cat', 'house', 'airplane', 'fish', 'car', 
-              'tree', 'bird', 'flower', 'bicycle', 'apple']
+# Your categories (reduced to 6 most distinct)
+CATEGORIES = ['cat', 'house', 'fish', 'tree', 'bicycle', 'apple']
 
 class DataCollector:
     """Collect training data by drawing."""
@@ -41,7 +40,7 @@ class DataCollector:
         
         self.canvas = np.zeros((GRID_SIZE, GRID_SIZE), dtype=np.float32)
         self.drawing = False
-        self.brush_size = 0.8
+        self.brush_size = 0.3
         
         self.current_category = 0
         self.drawings_per_category = {}

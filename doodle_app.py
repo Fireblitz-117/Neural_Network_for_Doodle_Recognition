@@ -47,7 +47,7 @@ class DoodleApp:
         # Drawing state
         self.canvas = np.zeros((GRID_SIZE, GRID_SIZE), dtype=np.float32)
         self.drawing = False
-        self.brush_size = 0.5
+        self.brush_size = 0.3  # Match training data brush size
         
         # Load model
         self.load_model()

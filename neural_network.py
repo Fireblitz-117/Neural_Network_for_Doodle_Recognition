@@ -289,12 +289,23 @@ class NeuralNetwork:
     
     def save(self, filepath: str):
         """Save the neural network to a file."""
+        # Determine activation name
+        if self.activation == self._sigmoid:
+            activation_name = 'sigmoid'
+        elif self.activation == self._relu:
+            activation_name = 'relu'
+        elif self.activation == self._tanh:
+            activation_name = 'tanh'
+        else:
+            activation_name = 'sigmoid'  # Default fallback
+
         model_data = {
             'layer_sizes': self.layer_sizes,
             'weights': self.weights,
             'biases': self.biases,
             'learning_rate': self.learning_rate,
-            'cost_history': self.cost_history
+            'cost_history': self.cost_history,
+            'activation': activation_name
         }
         with open(filepath, 'wb') as f:
             pickle.dump(model_data, f)
@@ -305,12 +316,17 @@ class NeuralNetwork:
         """Load a neural network from a file."""
         with open(filepath, 'rb') as f:
             model_data = pickle.load(f)
-        
-        nn = NeuralNetwork(model_data['layer_sizes'], learning_rate=model_data['learning_rate'])
+
+        # Get activation function (default to sigmoid for backwards compatibility)
+        activation = model_data.get('activation', 'sigmoid')
+
+        nn = NeuralNetwork(model_data['layer_sizes'],
+                          activation=activation,
+                          learning_rate=model_data['learning_rate'])
         nn.weights = model_data['weights']
         nn.biases = model_data['biases']
         nn.cost_history = model_data['cost_history']
-        
+
         print(f"Model loaded from {filepath}")
         return nn
 
